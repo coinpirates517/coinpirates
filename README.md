@@ -22,4 +22,5 @@ You can view the live site here: [https://github.io](https://github.io)
 3. To make changes, edit the files and push them back to GitHub.
 
 ---
-*Created by coinpirates
+*Created by coinpirates 
+  
