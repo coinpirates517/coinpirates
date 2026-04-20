@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1A130A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>CoinPirates – Buy Old Indian Coins</title>
+<!-- EmailJS for registration notifications -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // EmailJS setup — replace YOUR_PUBLIC_KEY with your key from emailjs.com
+  (function() {
+    try { emailjs.init({ publicKey: 'YOUR_PUBLIC_KEY' }); } catch(e) {}
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9952A;
+    --gold-light: #E8B84B;
+    --gold-dark: #8B6514;
+    --cream: #FAF6EE;
+    --parchment: #F0E8D5;
+    --dark: #1A130A;
+    --brown: #3D2B0E;
+    --text: #2C1C08;
+    --text-muted: #7A6040;
+    --accent: #8B1A1A;
+    --border: #D4B483;
+    --card-bg: #FFFDF7;
+    --shadow: rgba(139,101,20,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--brown) 60%, #5a3a10 100%);
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 80px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+  .logo-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 12px rgba(201,149,42,0.4);
+    flex-shrink: 0;
+  }
+  .logo-text { display: flex; flex-direction: column; gap: 0; }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .logo-tag {
+    font-size: 0.68rem;
+    color: var(--border);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .btn-signin {
+    color: var(--border);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(201,149,42,0.35);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Crimson Pro', serif;
+    white-space: nowrap;
+  }
+  .btn-signin:hover { color: var(--gold-light); border-color: var(--gold); background: rgba(201,149,42,0.08); }
+  .btn-register {
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    background: var(--gold);
+    cursor: pointer;
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .btn-register:hover { background: var(--gold-light); }
+  .cart-btn {
+    background: var(--gold);
+    color: var(--dark) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 0.85rem !important;
+    letter-spacing: 1px;
+    transition: background 0.2s !important;
+  }
+  .cart-btn:hover { background: var(--gold-light) !important; }
+
+  /* ── NAV ── */
+  nav {
+    background: rgba(26,19,10,0.6);
+    border-top: 1px solid rgba(201,149,42,0.3);
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+  }
+  .nav-item {
+    position: relative;
+    cursor: pointer;
+  }
+  .nav-label {
+    color: var(--border);
+    font-size: 0.88rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.75rem 1.4rem;
+    display: block;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-item:hover .nav-label, .nav-item.active .nav-label {
+    color: var(--gold-light);
+    background: rgba(201,149,42,0.1);
+  }
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--dark);
+    border: 1px solid var(--gold-dark);
+    border-top: 2px solid var(--gold);
+    min-width: 200px;
+    z-index: 200;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  }
+  .nav-item:hover .dropdown { display: block; }
+  .dropdown a {
+    display: block;
+    padding: 0.6rem 1.2rem;
+    color: var(--border);
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(201,149,42,0.1);
+    transition: color 0.2s, background 0.2s;
+  }
+  .dropdown a:hover {
+    color: var(--gold-light);
+    background: rgba(201,149,42,0.1);
+    padding-left: 1.6rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, var(--dark) 0%, var(--brown) 50%, #6b3d10 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 120%, rgba(201,149,42,0.18) 0%, transparent 70%);
+  }
+  .hero-coin-bg {
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    border: 40px solid rgba(201,149,42,0.06);
+    pointer-events: none;
+  }
+  .hero-coin-bg2 {
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 30px solid rgba(201,149,42,0.06);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero p {
+    color: var(--border);
+    font-size: 1.25rem;
+    max-width: 560px;
+    margin: 0 auto 2rem;
+    position: relative;
+    font-style: italic;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    position: relative;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 0.85rem 2.2rem;
+    border: none;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold-light);
+    padding: 0.85rem 2.2rem;
+    border: 2px solid var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: rgba(201,149,42,0.1); }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--gold);
+    padding: 0.5rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--dark);
+    text-transform: uppercase;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── MAIN CONTAINER ── */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 3.5rem 0; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--brown);
+    position: relative;
+    display: inline-block;
+  }
+  .section-header h2::after {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0.5rem auto 0;
+  }
+  .section-header p {
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  /* ── CATEGORY TABS ── */
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+  }
+  .cat-tab {
+    padding: 0.55rem 1.4rem;
+    border: 2px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-muted);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s;
+    letter-spacing: 0.5px;
+  }
+  .cat-tab:hover, .cat-tab.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+
+  /* ── COIN GRID ── */
+  .coins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.6rem;
+  }
+  .coin-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+  .coin-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px var(--shadow);
+    border-color: var(--gold);
+  }
+  .coin-img-wrap {
+    height: 200px;
+    background: linear-gradient(135deg, #f5edd8, #efe2c0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .coin-svg {
+    width: 140px;
+    height: 140px;
+    transition: transform 0.4s;
+    filter: drop-shadow(0 4px 12px rgba(139,101,20,0.35));
+  }
+  .coin-card:hover .coin-svg { transform: rotate(8deg) scale(1.08); }
+  .badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    font-weight: 600;
+  }
+  .badge-new { background: #2A6B3A; }
+  .badge-rare { background: var(--accent); }
+  .badge-special { background: #4A2A8B; }
+  .coin-info {
+    padding: 1rem 1.1rem;
+  }
+  .coin-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 0.2rem;
+  }
+  .coin-year {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+  .coin-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+  }
+  .coin-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+  .btn-add {
+    flex: 1;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 0.55rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-add:hover { background: var(--gold-light); }
+  .btn-wish {
+    background: transparent;
+    border: 2px solid var(--border);
+    color: var(--text-muted);
+    width: 36px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .btn-wish:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,6,2,0.75);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card-bg);
+    border: 2px solid var(--gold);
+    max-width: 620px;
+    width: 92%;
+    max-height: 88vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+    z-index: 10;
+  }
+  .modal-close:hover { color: var(--accent); }
+  .modal-img {
+    height: 280px;
+    background: linear-gradient(135deg, #f5edd8, #efe2c0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-body { padding: 1.8rem; }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 0.3rem;
+  }
+  .modal-meta { color: var(--text-muted); font-style: italic; margin-bottom: 1rem; }
+  .modal-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+    margin-bottom: 1rem;
+  }
+  .modal-desc {
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+  .modal-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .spec-item { font-size: 0.88rem; }
+  .spec-label { color: var(--text-muted); display: block; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; }
+  .spec-val { color: var(--text); font-weight: 600; }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .feature-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1.8rem 1.2rem;
+    text-align: center;
+    transition: box-shadow 0.2s;
+  }
+  .feature-card:hover { box-shadow: 0 6px 20px var(--shadow); }
+  .feature-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--brown);
+    margin-bottom: 0.4rem;
+  }
+  .feature-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 3px solid var(--gold);
+    padding: 3rem 2rem 1.5rem;
+    color: var(--border);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    max-width: 1280px;
+    margin: 0 auto 2rem;
+  }
+  .footer-brand .logo-name { font-size: 1.5rem; margin-bottom: 0.5rem; display: block; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; color: var(--text-muted); margin-top: 0.5rem; }
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+  .footer-col a {
+    display: block;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    margin-bottom: 0.5rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(201,149,42,0.2);
+    padding-top: 1.2rem;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* ── SELL BANNER ── */
+  .sell-banner {
+    background: linear-gradient(135deg, var(--brown) 0%, var(--dark) 100%);
+    border: 2px solid var(--gold);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .sell-banner::before {
+    content: '₹';
+    position: absolute;
+    font-size: 20rem;
+    color: rgba(201,149,42,0.04);
+    top: -50px; right: 5%;
+    font-family: 'Playfair Display', serif;
+    pointer-events: none;
+  }
+  .sell-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+  }
+  .sell-banner p { color: var(--border); font-size: 1.05rem; margin-bottom: 1.5rem; font-style: italic; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--brown);
+    color: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    padding: 1rem 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    z-index: 999;
+    transform: translateX(200%);
+    transition: transform 0.35s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* Coin SVG helpers */
+  .gold-coin circle { fill: #D4A017; }
+  .silver-coin circle { fill: #B0B0B0; }
+
+  /* ── CART DRAWER ── */
+  .cart-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,6,2,0.6);
+    z-index: 400;
+    backdrop-filter: blur(2px);
+  }
+  .cart-overlay.open { display: block; }
+  .cart-drawer {
+    position: fixed;
+    top: 0; right: -420px;
+    width: 400px;
+    max-width: 95vw;
+    height: 100vh;
+    background: var(--card-bg);
+    border-left: 3px solid var(--gold);
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.35s cubic-bezier(.4,0,.2,1);
+    box-shadow: -8px 0 40px rgba(0,0,0,0.4);
+  }
+  .cart-drawer.open { right: 0; }
+  .cart-header {
+    background: linear-gradient(135deg, var(--dark), var(--brown));
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--gold);
+    flex-shrink: 0;
+  }
+  .cart-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+  }
+  .cart-close-btn {
+    background: none;
+    border: none;
+    color: var(--border);
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .cart-close-btn:hover { color: var(--gold-light); }
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+  }
+  .cart-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 1.05rem;
+  }
+  .cart-empty span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+  .cart-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: 0.7rem;
+    background: #fff;
+    position: relative;
+  }
+  .cart-item-img {
+    width: 54px; height: 54px;
+    background: linear-gradient(135deg, #f5edd8, #efe2c0);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .cart-item-img svg { width: 46px; height: 46px; }
+  .cart-item-info { flex: 1; min-width: 0; }
+  .cart-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--brown);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cart-item-year { font-size: 0.78rem; color: var(--text-muted); font-style: italic; }
+  .cart-item-price { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--gold-dark); font-size: 0.95rem; }
+  .cart-item-qty {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .qty-btn {
+    width: 24px; height: 24px;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    color: var(--brown);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .qty-btn:hover { background: var(--gold); color: var(--dark); }
+  .qty-num { font-weight: 700; color: var(--brown); min-width: 18px; text-align: center; font-size: 0.9rem; }
+  .cart-item-remove {
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0.2rem;
+    transition: color 0.2s;
+    flex-shrink: 0;
+  }
+  .cart-item-remove:hover { color: var(--accent); }
+  .cart-footer {
+    border-top: 2px solid var(--border);
+    padding: 1.2rem 1.5rem;
+    background: var(--parchment);
+    flex-shrink: 0;
+  }
+  .cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .cart-total-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+  .cart-total-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--gold-dark);
+  }
+  .cart-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 0.8rem;
+  }
+  .whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    width: 100%;
+    background: #25D366;
+    color: #fff;
+    border: none;
+    padding: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    border-radius: 2px;
+  }
+  .whatsapp-btn:hover { background: #1ebe5d; transform: translateY(-2px); }
+  .whatsapp-btn svg { width: 24px; height: 24px; flex-shrink: 0; }
+  .clear-cart-btn {
+    display: block;
+    width: 100%;
+    margin-top: 0.6rem;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.5rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: 'Crimson Pro', serif;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .clear-cart-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── HAMBURGER MENU ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 200;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--border);
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── MOBILE NAV OVERLAY ── */
+  .mobile-nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,6,2,0.7);
+    z-index: 150;
+    backdrop-filter: blur(2px);
+  }
+  .mobile-nav-overlay.open { display: block; }
+  .mobile-nav-panel {
+    position: fixed;
+    top: 0; left: -280px;
+    width: 270px;
+    height: 100vh;
+    background: var(--dark);
+    border-right: 2px solid var(--gold);
+    z-index: 160;
+    overflow-y: auto;
+    transition: left 0.32s cubic-bezier(.4,0,.2,1);
+    padding-bottom: 2rem;
+  }
+  .mobile-nav-panel.open { left: 0; }
+  .mobile-nav-header {
+    background: linear-gradient(135deg, var(--dark), var(--brown));
+    padding: 1.2rem 1.2rem;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mobile-nav-header span {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .mobile-nav-close {
+    background: none; border: none;
+    color: var(--border); font-size: 1.6rem;
+    cursor: pointer; line-height: 1;
+  }
+  .mobile-nav-section {
+    border-bottom: 1px solid rgba(201,149,42,0.15);
+    padding: 0.3rem 0;
+  }
+  .mobile-nav-section-title {
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 0.8rem 1.2rem 0.3rem;
+    display: block;
+  }
+  .mobile-nav-link {
+    display: block;
+    padding: 0.65rem 1.4rem;
+    color: var(--border);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s, background 0.2s;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-family: 'Crimson Pro', serif;
+  }
+  .mobile-nav-link:hover { color: var(--gold-light); background: rgba(201,149,42,0.08); padding-left: 1.8rem; }
+
+  /* ── WISHLIST & ORDERS DRAWERS (reuse cart drawer styles, different position) ── */
+  .side-drawer {
+    position: fixed;
+    top: 0; left: -440px;
+    width: 400px;
+    max-width: 95vw;
+    height: 100vh;
+    background: var(--card-bg);
+    border-right: 3px solid var(--gold);
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    transition: left 0.35s cubic-bezier(.4,0,.2,1);
+    box-shadow: 8px 0 40px rgba(0,0,0,0.4);
+  }
+  .side-drawer.open { left: 0; }
+  .side-drawer-header {
+    background: linear-gradient(135deg, var(--dark), var(--brown));
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--gold);
+    flex-shrink: 0;
+  }
+  .side-drawer-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+  }
+  .side-drawer-body { flex: 1; overflow-y: auto; padding: 1rem; }
+  .side-drawer-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 1.05rem;
+  }
+  .side-drawer-empty span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+  /* Wishlist item */
+  .wish-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: 0.7rem;
+    background: #fff;
+  }
+  .wish-item-img {
+    width: 54px; height: 54px;
+    background: linear-gradient(135deg, #f5edd8, #efe2c0);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; overflow: hidden;
+  }
+  .wish-item-info { flex: 1; min-width: 0; }
+  .wish-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem; font-weight: 700;
+    color: var(--brown);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .wish-item-year { font-size: 0.78rem; color: var(--text-muted); font-style: italic; }
+  .wish-item-price { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--gold-dark); font-size: 0.95rem; margin-top: 0.1rem; }
+  .wish-item-actions { display: flex; flex-direction: column; gap: 0.3rem; flex-shrink: 0; }
+  .wish-add-btn {
+    background: var(--gold); color: var(--dark);
+    border: none; padding: 0.35rem 0.7rem;
+    font-size: 0.75rem; font-weight: 700;
+    cursor: pointer; transition: background 0.2s;
+    font-family: 'Playfair Display', serif;
+    white-space: nowrap;
+  }
+  .wish-add-btn:hover { background: var(--gold-light); }
+  .wish-remove-btn {
+    background: none; border: 1px solid #ddd;
+    color: #bbb; font-size: 0.8rem;
+    cursor: pointer; padding: 0.3rem 0.5rem;
+    transition: all 0.2s;
+  }
+  .wish-remove-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Order item */
+  .order-item {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    background: #fff;
+  }
+  .order-header {
+    background: var(--parchment);
+    padding: 0.7rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .order-id {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--brown);
+  }
+  .order-status {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+  .status-pending { background: #FFF3CD; color: #856404; }
+  .status-confirmed { background: #D4EDDA; color: #155724; }
+  .order-coins { padding: 0.7rem 1rem; }
+  .order-coin-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: var(--text);
+    padding: 0.2rem 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .order-coin-row:last-child { border-bottom: none; }
+  .order-total {
+    padding: 0.6rem 1rem;
+    background: var(--parchment);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--gold-dark);
+  }
+  .order-date { font-size: 0.75rem; color: var(--text-muted); padding: 0.4rem 1rem 0.7rem; font-style: italic; }
+
+  /* mobile: side drawer full width */
+  @media (max-width: 768px) {
+    .side-drawer { width: 100%; max-width: 100%; left: -100%; }
+    .side-drawer.open { left: 0; }
+    #wishBtn { font-size: 0.75rem !important; padding: 0.4rem 0.6rem; }
+  }
+  @media (max-width: 1024px) {
+    .coins-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  }
+
+  /* ── MOBILE (max 768px) ── */
+  @media (max-width: 768px) {
+    /* Header */
+    .header-top { padding: 0 1rem; height: 62px; }
+    .logo-img { width: 40px; height: 40px; }
+    .logo-name { font-size: 1.5rem; }
+    .logo-tag { font-size: 0.62rem; letter-spacing: 2px; }
+    .header-actions a.hidden-mob { display: none; }
+    .cart-btn { padding: 0.4rem 0.9rem; font-size: 0.8rem !important; }
+    .hamburger { display: flex; }
+
+    /* Hide desktop nav */
+    nav { display: none; }
+
+    /* Hero */
+    .hero { padding: 2.5rem 1rem; }
+    .hero h1 { font-size: 2rem; }
+    .hero p { font-size: 1rem; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-outline { width: 100%; max-width: 260px; text-align: center; }
+
+    /* Category tabs — scrollable row */
+    .cat-tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      justify-content: flex-start;
+      padding-bottom: 0.5rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab { white-space: nowrap; flex-shrink: 0; padding: 0.5rem 1rem; font-size: 0.82rem; }
+
+    /* Coins grid */
+    .coins-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+    .coin-img-wrap { height: 155px; }
+    .coin-svg { width: 108px; height: 108px; }
+    .coin-name { font-size: 0.88rem; }
+    .coin-price { font-size: 1rem; }
+    .btn-add { font-size: 0.75rem; padding: 0.45rem 0.3rem; }
+
+    /* Section */
+    .container { padding: 0 1rem; }
+    section { padding: 2.5rem 0; }
+    .section-header h2 { font-size: 1.6rem; }
+
+    /* Modal */
+    .modal { width: 96%; max-height: 92vh; }
+    .modal-img { height: 210px; }
+    .modal-title { font-size: 1.4rem; }
+    .modal-price { font-size: 1.6rem; }
+    .modal-body { padding: 1.2rem; }
+
+    /* Cart drawer */
+    .cart-drawer { width: 100%; max-width: 100%; right: -100%; }
+    .cart-drawer.open { right: 0; }
+
+    /* Features */
+    .features-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .feature-card { padding: 1.2rem 0.8rem; }
+    .feature-icon { font-size: 1.6rem; }
+
+    /* Footer */
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    footer { padding: 2rem 1rem 1rem; }
+
+    /* Marquee */
+    .marquee-inner { font-size: 0.72rem; }
+
+    /* Sell banner */
+    .sell-banner { padding: 2rem 1rem; }
+    .sell-banner h2 { font-size: 1.4rem; }
+  }
+
+  /* ── SMALL MOBILE (max 420px) ── */
+  @media (max-width: 420px) {
+    .coins-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+    .coin-img-wrap { height: 130px; }
+    .coin-svg { width: 88px; height: 88px; }
+    .coin-info { padding: 0.7rem 0.7rem; }
+    .coin-name { font-size: 0.8rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.7rem; }
+    .modal-specs { grid-template-columns: 1fr; }
+  }
+
+  /* ── TOUCH IMPROVEMENTS (iOS & Android) ── */
+  @media (hover: none) and (pointer: coarse) {
+    .coin-card:hover { transform: none; box-shadow: 0 2px 10px var(--shadow); }
+    .coin-card:active { transform: scale(0.97); }
+    .btn-add:active { background: var(--gold-light); }
+    .cat-tab:active { background: var(--gold); color: var(--dark); }
+    .whatsapp-btn:active { background: #1ebe5d; }
+    /* Bigger touch targets */
+    .qty-btn { width: 32px; height: 32px; font-size: 1.1rem; }
+    .cart-item-remove { padding: 0.4rem 0.5rem; font-size: 1.2rem; }
+    .btn-wish { width: 42px; }
+  }
+
+  /* ── SAFE AREA (iPhone notch / home bar) ── */
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .cart-footer { padding-bottom: calc(1.2rem + env(safe-area-inset-bottom)); }
+    footer { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="logo">
+      <img src="logo.jpg" alt="CoinPirates Logo" class="logo-img">
+      <div class="logo-text">
+        <span class="logo-name">CoinPirates</span>
+        <span class="logo-tag">India's Coin Marketplace</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="#" class="btn-signin hidden-mob" id="headerSigninBtn" onclick="openAuth('signin');return false">Sign In</a>
+      <a href="#" class="btn-register hidden-mob" id="headerRegisterBtn" onclick="openAuth('register');return false">Register</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <button onclick="openWishlist()" class="cart-btn" id="wishBtn" style="background:transparent;border:1px solid var(--gold);color:var(--gold-light)">♡ Wishlist (0)</button>
+      <button onclick="openOrders()" class="cart-btn hidden-mob" id="ordersBtn" style="background:transparent;border:1px solid rgba(201,149,42,0.5);color:var(--border)">📦 Orders</button>
+      <button onclick="openCart()" class="cart-btn" id="cartBtn">🛒 Cart (0)</button>
+    </div>
+  </div>
+  <nav>
+    <div class="nav-item">
+      <span class="nav-label">Paise Coins ▾</span>
+      <div class="dropdown">
+        <a href="#" onclick="filterCoins('5p');return false">5 Paise</a>
+        <a href="#" onclick="filterCoins('10p');return false">10 Paise</a>
+        <a href="#" onclick="filterCoins('20p');return false">20 Paise</a>
+        <a href="#" onclick="filterCoins('50p');return false">50 Paise</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <span class="nav-label">Rupee Coins ▾</span>
+      <div class="dropdown">
+        <a href="#" onclick="filterCoins('1r');return false">1 Rupee</a>
+        <a href="#" onclick="filterCoins('2r');return false">2 Rupee</a>
+        <a href="#" onclick="filterCoins('5r');return false">5 Rupee</a>
+        <a href="#" onclick="filterCoins('10r');return false">10 Rupee</a>
+        <a href="#" onclick="filterCoins('20r');return false">20 Rupee</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <span class="nav-label">Special Edition ▾</span>
+      <div class="dropdown">
+        <a href="#" onclick="filterCoins('special');return false">Commemorative Coins</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <span class="nav-label">All Coins</span>
+    </div>
+  </nav>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeMobileNav()"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel">
+  <div class="mobile-nav-header">
+    <span style="display:flex;align-items:center;gap:0.5rem">
+      <img src="logo.jpg" alt="" style="width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);object-fit:cover">
+      CoinPirates
+    </span>
+    <button class="mobile-nav-close" onclick="closeMobileNav()">×</button>
+  </div>
+  <div class="mobile-nav-section">
+    <span class="mobile-nav-section-title">Paise Coins</span>
+    <button class="mobile-nav-link" onclick="filterCoins('5p');closeMobileNav()">5 Paise</button>
+    <button class="mobile-nav-link" onclick="filterCoins('10p');closeMobileNav()">10 Paise</button>
+    <button class="mobile-nav-link" onclick="filterCoins('20p');closeMobileNav()">20 Paise</button>
+    <button class="mobile-nav-link" onclick="filterCoins('50p');closeMobileNav()">50 Paise</button>
+  </div>
+  <div class="mobile-nav-section">
+    <span class="mobile-nav-section-title">Rupee Coins</span>
+    <button class="mobile-nav-link" onclick="filterCoins('1r');closeMobileNav()">1 Rupee</button>
+    <button class="mobile-nav-link" onclick="filterCoins('2r');closeMobileNav()">2 Rupee</button>
+    <button class="mobile-nav-link" onclick="filterCoins('5r');closeMobileNav()">5 Rupee</button>
+    <button class="mobile-nav-link" onclick="filterCoins('10r');closeMobileNav()">10 Rupee</button>
+    <button class="mobile-nav-link" onclick="filterCoins('20r');closeMobileNav()">20 Rupee</button>
+  </div>
+  <div class="mobile-nav-section">
+    <span class="mobile-nav-section-title">Special Edition</span>
+    <button class="mobile-nav-link" onclick="filterCoins('special');closeMobileNav()">Commemorative Coins</button>
+  </div>
+  <div class="mobile-nav-section">
+    <span class="mobile-nav-section-title">Browse</span>
+    <button class="mobile-nav-link" onclick="filterCoins('all');closeMobileNav()">All Coins</button>
+  </div>
+</div>
+
+
+<div class="marquee-bar">
+  <span class="marquee-inner">
+    ✦ Free Shipping on orders above ₹999 &nbsp;✦&nbsp; 100% Authentic Coins Guaranteed &nbsp;✦&nbsp; 10,000+ Happy Collectors &nbsp;✦&nbsp; New arrivals every week &nbsp;✦&nbsp; Certificate of Authenticity with every purchase &nbsp;✦&nbsp;
+    Free Shipping on orders above ₹999 &nbsp;✦&nbsp; 100% Authentic Coins Guaranteed &nbsp;✦&nbsp; 10,000+ Happy Collectors &nbsp;✦&nbsp; New arrivals every week &nbsp;✦&nbsp; Certificate of Authenticity with every purchase &nbsp;✦&nbsp;
+  </span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-coin-bg"></div>
+  <div class="hero-coin-bg2"></div>
+  <h1>Buy<br>Old Indian Coins</h1>
+  <p>Discover rare paise, rupee coins & special editions from India's rich numismatic heritage</p>
+  <div class="hero-btns">
+    <a href="#shop" class="btn-primary">Browse Collection</a>
+  </div>
+</div>
+
+<!-- MAIN SHOP -->
+<section id="shop">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Coin Collection</h2>
+      <p>Authentic Indian coins from paise to rupee — curated for collectors</p>
+    </div>
+
+    <!-- CATEGORY TABS -->
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="filterCoins('all')">All Coins</button>
+      <button class="cat-tab" onclick="filterCoins('5p')">5 Paise</button>
+      <button class="cat-tab" onclick="filterCoins('10p')">10 Paise</button>
+      <button class="cat-tab" onclick="filterCoins('20p')">20 Paise</button>
+      <button class="cat-tab" onclick="filterCoins('50p')">50 Paise</button>
+      <button class="cat-tab" onclick="filterCoins('1r')">1 Rupee</button>
+      <button class="cat-tab" onclick="filterCoins('2r')">2 Rupee</button>
+      <button class="cat-tab" onclick="filterCoins('5r')">5 Rupee</button>
+      <button class="cat-tab" onclick="filterCoins('10r')">10 Rupee</button>
+      <button class="cat-tab" onclick="filterCoins('20r')">20 Rupee</button>
+      <button class="cat-tab" onclick="filterCoins('special')">⭐ Special Edition</button>
+    </div>
+
+    <!-- COINS GRID -->
+    <div class="coins-grid" id="coinsGrid"></div>
+  </div>
+</section>
+
+
+
+<!-- FEATURES -->
+<section style="background: var(--parchment);">
+  <div class="container">
+    <div class="section-header"><h2>Why CoinPirates?</h2></div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Expert Authentication</h3>
+        <p>Every coin verified by numismatic experts before listing. Certificate of authenticity provided.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <h3>Safe Delivery</h3>
+        <p>Specially padded, insured packaging. Free shipping on orders above ₹999.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Best Prices</h3>
+        <p>Competitive pricing for buyers. Best market rates curated from across India's collector community.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>Easy Returns</h3>
+        <p>7-day return policy. Not satisfied? Get a full refund, no questions asked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.6rem">
+        <img src="logo.jpg" alt="CoinPirates" style="width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);object-fit:cover">
+        <span class="logo-name" style="font-size:1.4rem">CoinPirates</span>
+      </div>
+      <p>India's most trusted marketplace for old and rare coins. Serving collectors since 2018. Based in Madurai, Tamil Nadu.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="#">5 Paise Coins</a>
+      <a href="#">10 Paise Coins</a>
+      <a href="#">50 Paise Coins</a>
+      <a href="#">1 Rupee Coins</a>
+      <a href="#">Special Edition</a>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">About Us</a>
+      <a href="#">Coin Grading Guide</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:coinpirates517@gmail.com">coinpirates517@gmail.com</a>
+      <a href="tel:+919488872702">+91 9488872702</a>
+      <a href="#">Madurai, Tamil Nadu</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 CoinPirates. All rights reserved. | Payment: UPI · Cards · Net Banking</p>
+  </div>
+</footer>
+
+<!-- SIGN IN / REGISTER MODAL -->
+<div class="modal-overlay" id="authOverlay" onclick="closeAuth(event)" style="z-index:600">
+  <div class="modal" id="authModal" style="max-width:420px">
+    <button class="modal-close" onclick="closeAuthDirect()">×</button>
+
+    <!-- Header banner -->
+    <div style="background:linear-gradient(135deg,var(--dark),var(--brown));padding:2rem;text-align:center;border-bottom:2px solid var(--gold)">
+      <img src="logo.jpg" alt="CoinPirates" style="width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;margin-bottom:0.8rem">
+      <div style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold-light);font-weight:700" id="authTitle">Sign In</div>
+      <div style="font-size:0.85rem;color:var(--border);margin-top:0.3rem" id="authSubtitle">Welcome back to CoinPirates</div>
+    </div>
+
+    <div style="padding:1.8rem">
+
+      <!-- ── SIGN IN / REGISTER FORMS (shown when not logged in) ── -->
+      <div id="authForms">
+        <!-- Tab buttons -->
+        <div style="display:flex;border:1px solid var(--border);border-radius:2px;overflow:hidden;margin-bottom:1.5rem">
+          <button id="tabSignin" onclick="switchTab('signin')" style="flex:1;padding:0.6rem;font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:700;cursor:pointer;border:none;background:var(--gold);color:var(--dark);transition:all 0.2s">Sign In</button>
+          <button id="tabRegister" onclick="switchTab('register')" style="flex:1;padding:0.6rem;font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:700;cursor:pointer;border:none;background:var(--parchment);color:var(--text-muted);transition:all 0.2s">Register</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <div id="formSignin">
+          <div style="margin-bottom:1rem">
+            <label style="display:block;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.4rem">Email or Phone</label>
+            <input id="signinEmail" type="text" placeholder="Enter your email or phone" style="width:100%;padding:0.7rem 0.9rem;border:1px solid var(--border);background:var(--cream);font-family:'Crimson Pro',serif;font-size:1rem;color:var(--text);outline:none;transition:border 0.2s" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+          </div>
+          <div style="margin-bottom:1.4rem">
+            <label style="display:block;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.4rem">Password</label>
+            <input id="signinPassword" type="password" placeholder="Enter your password" style="width:100%;padding:0.7rem 0.9rem;border:1px solid var(--border);background:var(--cream);font-family:'Crimson Pro',serif;font-size:1rem;color:var(--text);outline:none;transition:border 0.2s" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+          </div>
+          <button onclick="handleSignin()" style="width:100%;background:var(--gold);color:var(--dark);border:none;padding:0.85rem;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:1px;transition:background 0.2s" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">Sign In →</button>
+          <p style="text-align:center;margin-top:1rem;font-size:0.88rem;color:var(--text-muted)">Don't have an account? <a href="#" onclick="switchTab('register');return false" style="color:var(--gold-dark);font-weight:600">Register here</a></p>
+        </div>
+
+        <!-- Register Form -->
+        <div id="formRegister" style="display:none">
+          <div style="margin-bottom:1rem">
+            <label style="display:block;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.4rem">Full Name</label>
+            <input id="regName" type="text" placeholder="Your full name" style="width:100%;padding:0.7rem 0.9rem;border:1px solid var(--border);background:var(--cream);font-family:'Crimson Pro',serif;font-size:1rem;color:var(--text);outline:none;transition:border 0.2s" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+          </div>
+          <div style="margin-bottom:1rem">
+            <label style="display:block;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.4rem">Email</label>
+            <input id="regEmail" type="email" placeholder="your@email.com" style="width:100%;padding:0.7rem 0.9rem;border:1px solid var(--border);background:var(--cream);font-family:'Crimson Pro',serif;font-size:1rem;color:var(--text);outline:none;transition:border 0.2s" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+          </div>
+          <div style="margin-bottom:1.4rem">
+            <label style="display:block;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.4rem">Password</label>
+            <input id="regPassword" type="password" placeholder="Create a password" style="width:100%;padding:0.7rem 0.9rem;border:1px solid var(--cream);background:var(--cream);font-family:'Crimson Pro',serif;font-size:1rem;color:var(--text);outline:none;transition:border 0.2s" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+          </div>
+          <button onclick="handleRegister()" style="width:100%;background:var(--gold);color:var(--dark);border:none;padding:0.85rem;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:1px;transition:background 0.2s" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">Create Account →</button>
+          <p style="text-align:center;margin-top:1rem;font-size:0.88rem;color:var(--text-muted)">Already have an account? <a href="#" onclick="switchTab('signin');return false" style="color:var(--gold-dark);font-weight:600">Sign in</a></p>
+        </div>
+      </div>
+
+      <!-- ── PROFILE PANEL (shown when logged in) ── -->
+      <div id="profilePanel" style="display:none">
+
+        <!-- Avatar + name -->
+        <div style="text-align:center;margin-bottom:1.5rem">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 0.8rem;border:3px solid var(--gold);box-shadow:0 4px 16px var(--shadow)">
+            <span id="profileAvatar" style="font-size:2rem;font-family:'Playfair Display',serif;font-weight:900;color:var(--dark)">A</span>
+          </div>
+          <div id="profileName" style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--brown)">Name</div>
+          <div id="profileEmail" style="font-size:0.88rem;color:var(--text-muted);margin-top:0.2rem;font-style:italic">email@example.com</div>
+        </div>
+
+        <!-- Details card -->
+        <div style="background:var(--parchment);border:1px solid var(--border);border-radius:2px;padding:1rem;margin-bottom:1.2rem">
+          <div style="font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.8rem">Account Details</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.7rem">
+            <div>
+              <div style="font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted)">Member Since</div>
+              <div id="profileJoined" style="font-weight:600;color:var(--brown);font-size:0.92rem;margin-top:0.2rem">—</div>
+            </div>
+            <div>
+              <div style="font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted)">Orders Placed</div>
+              <div id="profileOrders" style="font-weight:600;color:var(--brown);font-size:0.92rem;margin-top:0.2rem">0</div>
+            </div>
+            <div>
+              <div style="font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted)">Wishlist Items</div>
+              <div id="profileWishlist" style="font-weight:600;color:var(--brown);font-size:0.92rem;margin-top:0.2rem">0</div>
+            </div>
+            <div>
+              <div style="font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted)">Cart Items</div>
+              <div id="profileCart" style="font-weight:600;color:var(--brown);font-size:0.92rem;margin-top:0.2rem">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div style="display:flex;gap:0.6rem;margin-bottom:1rem">
+          <button onclick="closeAuthDirect();openOrders()" style="flex:1;background:var(--parchment);border:1px solid var(--border);color:var(--brown);padding:0.6rem;font-family:'Playfair Display',serif;font-size:0.85rem;font-weight:700;cursor:pointer;transition:all 0.2s" onmouseover="this.style.background='var(--border)'" onmouseout="this.style.background='var(--parchment)'">📦 My Orders</button>
+          <button onclick="closeAuthDirect();openWishlist()" style="flex:1;background:var(--parchment);border:1px solid var(--border);color:var(--brown);padding:0.6rem;font-family:'Playfair Display',serif;font-size:0.85rem;font-weight:700;cursor:pointer;transition:all 0.2s" onmouseover="this.style.background='var(--border)'" onmouseout="this.style.background='var(--parchment)'">♡ Wishlist</button>
+        </div>
+
+        <!-- Sign Out -->
+        <button onclick="handleSignOut()" style="width:100%;background:var(--accent);color:#fff;border:none;padding:0.85rem;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:1px;transition:background 0.2s" onmouseover="this.style.background='#a52020'" onmouseout="this.style.background='var(--accent)'">Sign Out</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST DRAWER -->
+<div class="cart-overlay" id="wishOverlay" onclick="closeWishlist()"></div>
+<div class="side-drawer" id="wishDrawer">
+  <div class="side-drawer-header">
+    <h3>♡ Wishlist</h3>
+    <button class="cart-close-btn" onclick="closeWishlist()">×</button>
+  </div>
+  <div class="side-drawer-body" id="wishItems">
+    <div class="side-drawer-empty"><span>🌟</span>Your wishlist is empty.<br>Click ♡ on any coin to save it!</div>
+  </div>
+</div>
+
+<!-- ORDERS DRAWER -->
+<div class="cart-overlay" id="ordersOverlay" onclick="closeOrders()"></div>
+<div class="side-drawer" id="ordersDrawer">
+  <div class="side-drawer-header">
+    <h3>📦 My Orders</h3>
+    <button class="cart-close-btn" onclick="closeOrders()">×</button>
+  </div>
+  <div class="side-drawer-body" id="ordersList">
+    <div class="side-drawer-empty"><span>📭</span>No orders yet.<br>Place an order via WhatsApp to see it here!</div>
+  </div>
+</div>
+
+<!-- CART OVERLAY & DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close-btn" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span>🪙</span>
+      Your cart is empty.<br>Add some coins to get started!
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-label">TOTAL</span>
+      <span class="cart-total-amount" id="cartTotal">₹0</span>
+    </div>
+    <p class="cart-note">We will confirm your order and share UPI payment details via WhatsApp</p>
+    <a class="whatsapp-btn" id="whatsappBtn" href="#" target="_blank" onclick="saveOrder()">
+      <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Order via WhatsApp
+    </a>
+    <button class="clear-cart-btn" onclick="clearCart()">🗑 Clear Cart</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalDirect()">×</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-body">
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-specs" id="modalSpecs"></div>
+      <div class="coin-actions" style="margin-top:0">
+        <button class="btn-add" style="font-size:1rem;padding:0.75rem" onclick="addToCart()">Add to Cart</button>
+        <button class="btn-wish" title="Wishlist" onclick="if(currentCoin)toggleWishlistItem(currentCoin.id)">♡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── AUTH MODAL ──
+let currentUser = null;
+let orders = [];
+let wishlist_items = [];
+
+function openAuth(tab) {
+  if (currentUser) {
+    // Already logged in — show profile panel
+    showProfilePanel();
+  } else {
+    switchTab(tab);
+    document.getElementById('authForms').style.display = 'block';
+    document.getElementById('profilePanel').style.display = 'none';
+    document.getElementById('authTitle').textContent = tab === 'signin' ? 'Sign In' : 'Create Account';
+    document.getElementById('authSubtitle').textContent = tab === 'signin' ? 'Welcome back to CoinPirates' : 'Join the CoinPirates community';
+  }
+  document.getElementById('authOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function showProfilePanel() {
+  document.getElementById('authForms').style.display = 'none';
+  document.getElementById('profilePanel').style.display = 'block';
+  document.getElementById('authTitle').textContent = 'My Account';
+  document.getElementById('authSubtitle').textContent = 'Manage your CoinPirates profile';
+  // Fill in profile details
+  document.getElementById('profileAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+  document.getElementById('profileName').textContent = currentUser.name;
+  document.getElementById('profileEmail').textContent = currentUser.email;
+  document.getElementById('profileJoined').textContent = currentUser.joined;
+  document.getElementById('profileOrders').textContent = orders.length;
+  document.getElementById('profileWishlist').textContent = wishlist_items.length;
+  document.getElementById('profileCart').textContent = getCartCount();
+}
+
+function closeAuth(e) {
+  if (e.target === document.getElementById('authOverlay')) closeAuthDirect();
+}
+function closeAuthDirect() {
+  document.getElementById('authOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function switchTab(tab) {
+  const isSignin = tab === 'signin';
+  document.getElementById('formSignin').style.display = isSignin ? 'block' : 'none';
+  document.getElementById('formRegister').style.display = isSignin ? 'none' : 'block';
+  document.getElementById('authTitle').textContent = isSignin ? 'Sign In' : 'Create Account';
+  document.getElementById('authSubtitle').textContent = isSignin ? 'Welcome back to CoinPirates' : 'Join the CoinPirates community';
+  document.getElementById('tabSignin').style.background = isSignin ? 'var(--gold)' : 'var(--parchment)';
+  document.getElementById('tabSignin').style.color = isSignin ? 'var(--dark)' : 'var(--text-muted)';
+  document.getElementById('tabRegister').style.background = isSignin ? 'var(--parchment)' : 'var(--gold)';
+  document.getElementById('tabRegister').style.color = isSignin ? 'var(--text-muted)' : 'var(--dark)';
+}
+
+function handleSignin() {
+  const email = document.getElementById('signinEmail').value.trim();
+  const password = document.getElementById('signinPassword').value;
+  if (!email || !password) { showToast('⚠ Please fill in all fields.'); return; }
+  // Use the email prefix as display name for sign-in
+  const name = email.includes('@') ? email.split('@')[0] : email;
+  const displayName = name.charAt(0).toUpperCase() + name.slice(1);
+  currentUser = {
+    name: displayName,
+    email: email,
+    joined: new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })
+  };
+  showToast(`✓ Welcome back, ${displayName}!`);
+  closeAuthDirect();
+  updateHeaderForUser(displayName);
+  document.getElementById('signinEmail').value = '';
+  document.getElementById('signinPassword').value = '';
+}
+
+async function handleRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value;
+  if (!name || !email || !password) { showToast('⚠ Please fill in all fields.'); return; }
+  if (!email.includes('@')) { showToast('⚠ Please enter a valid email.'); return; }
+  if (password.length < 6) { showToast('⚠ Password must be at least 6 characters.'); return; }
+
+  const btn = document.querySelector('#formRegister button[onclick="handleRegister()"]');
+  btn.textContent = 'Creating Account...';
+  btn.disabled = true;
+
+  try {
+    await emailjs.send('service_coinpirates', 'template_register', {
+      to_email: 'coinpirates517@gmail.com',
+      customer_name: name,
+      customer_email: email,
+      registered_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+    });
+  } catch (err) { /* continue even if email fails */ }
+
+  currentUser = {
+    name,
+    email,
+    joined: new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })
+  };
+  showToast(`✓ Welcome ${name}! Account created.`);
+  closeAuthDirect();
+  updateHeaderForUser(name);
+  document.getElementById('regName').value = '';
+  document.getElementById('regEmail').value = '';
+  document.getElementById('regPassword').value = '';
+  btn.textContent = 'Create Account →';
+  btn.disabled = false;
+}
+
+function updateHeaderForUser(name) {
+  const signinBtn = document.getElementById('headerSigninBtn');
+  const registerBtn = document.getElementById('headerRegisterBtn');
+  if (signinBtn) {
+    signinBtn.textContent = `👤 ${name}`;
+    signinBtn.onclick = function(e) { e.preventDefault(); openAuth('profile'); };
+    signinBtn.style.background = 'rgba(201,149,42,0.15)';
+    signinBtn.style.color = 'var(--gold-light)';
+    signinBtn.style.borderColor = 'var(--gold)';
+  }
+  if (registerBtn) registerBtn.style.display = 'none';
+}
+
+function handleSignOut() {
+  const name = currentUser ? currentUser.name : '';
+  currentUser = null;
+  // Reset header buttons
+  const signinBtn = document.getElementById('headerSigninBtn');
+  const registerBtn = document.getElementById('headerRegisterBtn');
+  if (signinBtn) {
+    signinBtn.textContent = 'Sign In';
+    signinBtn.onclick = function(e) { e.preventDefault(); openAuth('signin'); };
+    signinBtn.style.background = 'transparent';
+    signinBtn.style.color = 'var(--border)';
+    signinBtn.style.borderColor = 'rgba(201,149,42,0.35)';
+  }
+  if (registerBtn) registerBtn.style.display = '';
+  closeAuthDirect();
+  showToast(`👋 Signed out. See you soon!`);
+}
+
+// ── WISHLIST ──
+function toggleWishlistItem(id) {
+  const idx = wishlist_items.findIndex(i => i === id);
+  const coin = coins.find(c => c.id === id);
+  if (idx >= 0) {
+    wishlist_items.splice(idx, 1);
+    showToast(`Removed ${coin.name} from wishlist`);
+  } else {
+    wishlist_items.push(id);
+    showToast(`♡ ${coin.name} added to wishlist!`);
+  }
+  updateWishlistBtn();
+}
+
+function updateWishlistBtn() {
+  document.getElementById('wishBtn').textContent = `♡ Wishlist (${wishlist_items.length})`;
+}
+
+function openWishlist() {
+  renderWishlist();
+  document.getElementById('wishDrawer').classList.add('open');
+  document.getElementById('wishOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeWishlist() {
+  document.getElementById('wishDrawer').classList.remove('open');
+  document.getElementById('wishOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderWishlist() {
+  const container = document.getElementById('wishItems');
+  if (wishlist_items.length === 0) {
+    container.innerHTML = '<div class="side-drawer-empty"><span>🌟</span>Your wishlist is empty.<br>Click ♡ on any coin to save it!</div>';
+    return;
+  }
+  container.innerHTML = wishlist_items.map(id => {
+    const coin = coins.find(c => c.id === id);
+    if (!coin) return '';
+    return `
+      <div class="wish-item">
+        <div class="wish-item-img">${coin.svg}</div>
+        <div class="wish-item-info">
+          <div class="wish-item-name">${coin.name}</div>
+          <div class="wish-item-year">${coin.year}</div>
+          <div class="wish-item-price">₹${coin.price.toLocaleString('en-IN')}</div>
+        </div>
+        <div class="wish-item-actions">
+          <button class="wish-add-btn" onclick="addToCartById(${coin.id});showToast('✓ Added to cart!')">+ Cart</button>
+          <button class="wish-remove-btn" onclick="toggleWishlistItem(${coin.id});renderWishlist()">✕ Remove</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ── ORDERS ──
+function saveOrder() {
+  if (cart.length === 0) return;
+  const orderId = 'CP' + Date.now().toString().slice(-6);
+  const now = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+  const orderItems = cart.map(item => {
+    const coin = coins.find(c => c.id === item.id);
+    return { name: coin.name, year: coin.year, qty: item.qty, price: coin.price * item.qty };
+  });
+  const total = getCartTotal();
+  orders.unshift({ id: orderId, date: now, items: orderItems, total, status: 'pending' });
+  document.getElementById('ordersBtn').textContent = `📦 Orders (${orders.length})`;
+  // Clear cart after order placed
+  setTimeout(() => { cart = []; updateCartUI(); }, 500);
+}
+
+function openOrders() {
+  renderOrders();
+  document.getElementById('ordersDrawer').classList.add('open');
+  document.getElementById('ordersOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeOrders() {
+  document.getElementById('ordersDrawer').classList.remove('open');
+  document.getElementById('ordersOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderOrders() {
+  const container = document.getElementById('ordersList');
+  if (orders.length === 0) {
+    container.innerHTML = '<div class="side-drawer-empty"><span>📭</span>No orders yet.<br>Place an order via WhatsApp to see it here!</div>';
+    return;
+  }
+  container.innerHTML = orders.map(order => `
+    <div class="order-item">
+      <div class="order-header">
+        <span class="order-id">Order #${order.id}</span>
+        <span class="order-status status-${order.status}">${order.status === 'pending' ? '⏳ Pending' : '✓ Confirmed'}</span>
+      </div>
+      <div class="order-coins">
+        ${order.items.map(i => `
+          <div class="order-coin-row">
+            <span>${i.name} (${i.year}) × ${i.qty}</span>
+            <span>₹${i.price.toLocaleString('en-IN')}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="order-total">
+        <span>Total</span>
+        <span>₹${order.total.toLocaleString('en-IN')}</span>
+      </div>
+      <div class="order-date">Placed on ${order.date}</div>
+    </div>
+  `).join('');
+}
+
+// ── MOBILE NAV ──
+function toggleMobileNav() {
+  const panel = document.getElementById('mobileNavPanel');
+  const overlay = document.getElementById('mobileNavOverlay');
+  const hamburger = document.getElementById('hamburger');
+  const isOpen = panel.classList.contains('open');
+  if (isOpen) {
+    panel.classList.remove('open');
+    overlay.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  } else {
+    panel.classList.add('open');
+    overlay.classList.add('open');
+    hamburger.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeMobileNav() {
+  document.getElementById('mobileNavPanel').classList.remove('open');
+  document.getElementById('mobileNavOverlay').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+const WHATSAPP_NUMBER = '919488872702';
+
+// ── COIN SVG GENERATORS ──
+function goldCoin(symbol, inner, color='#D4A017', shine='#F5C842') {
+  return `<svg class="coin-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="cg${Math.random().toString(36).slice(2,6)}" cx="38%" cy="35%">
+        <stop offset="0%" stop-color="${shine}"/>
+        <stop offset="60%" stop-color="${color}"/>
+        <stop offset="100%" stop-color="#8B6514"/>
+      </radialGradient>
+      <filter id="cshadow"><feDropShadow dx="2" dy="3" stdDeviation="4" flood-opacity="0.3"/></filter>
+    </defs>
+    <circle cx="70" cy="70" r="65" fill="#8B6514" filter="url(#cshadow)"/>
+    <circle cx="70" cy="70" r="60" fill="url(#cg${Math.random().toString(36).slice(2,6)})"/>
+    <circle cx="70" cy="70" r="52" fill="none" stroke="${shine}" stroke-width="1.5" opacity="0.6"/>
+    <circle cx="70" cy="70" r="56" fill="none" stroke="#8B6514" stroke-width="1.5"/>
+    <text x="70" y="62" text-anchor="middle" font-size="22" font-weight="bold" fill="#8B6514" font-family="serif" opacity="0.9">भारत</text>
+    <text x="70" y="84" text-anchor="middle" font-size="26" font-weight="bold" fill="#7A5A10" font-family="serif">${symbol}</text>
+    <text x="70" y="101" text-anchor="middle" font-size="12" fill="#8B6514" font-family="serif">${inner}</text>
+  </svg>`;
+}
+
+function silverCoin(symbol, inner) {
+  return `<svg class="coin-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="sg${Math.random().toString(36).slice(2,6)}" cx="38%" cy="35%">
+        <stop offset="0%" stop-color="#E8E8E8"/>
+        <stop offset="60%" stop-color="#A8A8A8"/>
+        <stop offset="100%" stop-color="#606060"/>
+      </radialGradient>
+      <filter id="sshadow"><feDropShadow dx="2" dy="3" stdDeviation="4" flood-opacity="0.25"/></filter>
+    </defs>
+    <circle cx="70" cy="70" r="65" fill="#555" filter="url(#sshadow)"/>
+    <circle cx="70" cy="70" r="60" fill="url(#sg${Math.random().toString(36).slice(2,6)})"/>
+    <circle cx="70" cy="70" r="52" fill="none" stroke="#E0E0E0" stroke-width="1.5" opacity="0.6"/>
+    <circle cx="70" cy="70" r="56" fill="none" stroke="#888" stroke-width="1.5"/>
+    <text x="70" y="62" text-anchor="middle" font-size="22" font-weight="bold" fill="#555" font-family="serif" opacity="0.9">भारत</text>
+    <text x="70" y="84" text-anchor="middle" font-size="26" font-weight="bold" fill="#444" font-family="serif">${symbol}</text>
+    <text x="70" y="101" text-anchor="middle" font-size="12" fill="#666" font-family="serif">${inner}</text>
+  </svg>`;
+}
+
+function specialCoin(symbol, inner) {
+  return `<svg class="coin-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="pg${Math.random().toString(36).slice(2,6)}" cx="38%" cy="35%">
+        <stop offset="0%" stop-color="#E8C8F8"/>
+        <stop offset="50%" stop-color="#9B59B6"/>
+        <stop offset="100%" stop-color="#4A235A"/>
+      </radialGradient>
+      <filter id="pshadow"><feDropShadow dx="2" dy="3" stdDeviation="4" flood-opacity="0.3"/></filter>
+    </defs>
+    <circle cx="70" cy="70" r="65" fill="#3B0D5A" filter="url(#pshadow)"/>
+    <circle cx="70" cy="70" r="60" fill="url(#pg${Math.random().toString(36).slice(2,6)})"/>
+    <circle cx="70" cy="70" r="52" fill="none" stroke="#E8C8F8" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/>
+    <circle cx="70" cy="70" r="56" fill="none" stroke="#4A235A" stroke-width="1.5"/>
+    <text x="70" y="58" text-anchor="middle" font-size="18" fill="#FFE484" font-family="serif" font-weight="bold">✦ भारत ✦</text>
+    <text x="70" y="82" text-anchor="middle" font-size="22" font-weight="bold" fill="#FFE484" font-family="serif">${symbol}</text>
+    <text x="70" y="100" text-anchor="middle" font-size="11" fill="#E8C8F8" font-family="serif">${inner}</text>
+  </svg>`;
+}
+
+// ── COIN DATA ──
+const coins = [
+  // 5 Paise
+  { id:1, cat:'5p', name:'5 Paise – Lion Capital', year:'1972', price:85, badge:'rare', desc:'A beloved small copper-nickel coin featuring the Sarnath Lion Capital. Issued during Indira Gandhi era. Fine condition with natural patina.', mint:'Calcutta', svg: silverCoin('5P','1972') },
+  { id:2, cat:'5p', name:'5 Paise – Wheat Sheaf', year:'1967', price:120, badge:'rare', desc:'Early Republic era 5 paise coin with the iconic wheat sheaf reverse. Extremely hard to find in this grade. A must for serious collectors.', mint:'Bombay', svg: silverCoin('5P','1967') },
+
+  // 10 Paise
+  { id:3, cat:'10p', name:'10 Paise – FAO Series', year:'1974', price:95, badge:'', desc:'FAO World Food Programme commemorative 10 paise coin. Reverse depicts a farmer with plough. Part of the Food for All campaign series.', mint:'Hyderabad', svg: silverCoin('10P','1974') },
+  { id:4, cat:'10p', name:'10 Paise – Ashoka Pillar', year:'1981', price:60, badge:'new', desc:'Standard circulation 10 paise coin with Ashoka Pillar obverse. This example shows minimal wear and bright lustre.', mint:'Calcutta', svg: silverCoin('10P','1981') },
+
+  // 20 Paise
+  { id:5, cat:'20p', name:'20 Paise – Lotus', year:'1969', price:150, badge:'rare', desc:'First issue of the 20 Paise denomination, struck to mark the centenary of Mahatma Gandhi. Lotus flower on reverse. Very low mintage.', mint:'Bombay', svg: silverCoin('20P','1969') },
+  { id:6, cat:'20p', name:'20 Paise – FAO', year:'1982', price:80, badge:'', desc:'FAO series 20 paise featuring the Ashoka Stambha. Aluminium issue from the Bombay Mint in uncirculated condition.', mint:'Bombay', svg: silverCoin('20P','1982') },
+
+  // 50 Paise
+  { id:7, cat:'50p', name:'50 Paise – Nehru Centenary', year:'1964', price:320, badge:'rare', desc:'Commemorative 50 paise issued for Jawaharlal Nehru\'s birth centenary. Portrait of Nehru on obverse. Scarce and highly sought by collectors.', mint:'Bombay', svg: silverCoin('50P','1964') },
+  { id:8, cat:'50p', name:'50 Paise – Parliament', year:'1985', price:75, badge:'', desc:'Standard 50 paise coin featuring the Indian Parliament building. Stainless steel issue. Beautiful example with original mint sheen.', mint:'Hyderabad', svg: silverCoin('50P','1985') },
+  { id:9, cat:'50p', name:'50 Paise – Independence', year:'1997', price:110, badge:'', desc:'Golden Jubilee of Indian Independence commemorative 50 paise. Special reverse design marking 50 years of freedom.', mint:'Calcutta', svg: silverCoin('50P','1997') },
+
+  // 1 Rupee
+  { id:10, cat:'1r', name:'1 Rupee – Nehru Birth Centenary', year:'1989', price:280, badge:'rare', desc:'Silver commemorative 1 Rupee for the centenary of Jawaharlal Nehru. One of the most prized modern Indian commemoratives. Comes with original mint packaging.', mint:'Bombay', svg: goldCoin('₹1','1989') },
+  { id:11, cat:'1r', name:'1 Rupee – FAO', year:'1987', price:95, badge:'', desc:'FAO series 1 Rupee from 1987. Features a small family with the motto "Food and Shelter for All". Circulated but well preserved.', mint:'Hyderabad', svg: goldCoin('₹1','1987') },
+  { id:12, cat:'1r', name:'1 Rupee – Stainless Steel', year:'2004', price:45, badge:'new', desc:'Post-2000 stainless steel 1 Rupee coin. Ashoka pillar obverse, rupee symbol reverse. Brilliant uncirculated condition.', mint:'Noida', svg: goldCoin('₹1','2004') },
+
+  // 2 Rupee
+  { id:13, cat:'2r', name:'2 Rupee – National Integration', year:'1982', price:180, badge:'rare', desc:'Commemorative 2 Rupee for the IX Asian Games 1982 and National Integration theme. Cupro-nickel with bold design. Hard to find in UNC grade.', mint:'Bombay', svg: goldCoin('₹2','1982') },
+  { id:14, cat:'2r', name:'2 Rupee – Sardar Patel', year:'1999', price:120, badge:'', desc:'2 Rupee coin marking the 125th birth anniversary of Sardar Vallabhbhai Patel. Portrait on obverse with map of India.', mint:'Calcutta', svg: goldCoin('₹2','1999') },
+
+  // 5 Rupee
+  { id:15, cat:'5r', name:'5 Rupee – Indira Gandhi', year:'1985', price:350, badge:'rare', desc:'Commemorative 5 Rupee struck in memory of Prime Minister Indira Gandhi after her assassination. Portrait coin in cupro-nickel. Extremely rare in UNC condition.', mint:'Bombay', svg: goldCoin('₹5','1985','#B87333','#D4905A') },
+  { id:16, cat:'5r', name:'5 Rupee – Reserve Bank', year:'1985', price:290, badge:'rare', desc:'Commemorating the Golden Jubilee of the Reserve Bank of India. 50 years of RBI logo on reverse. Well preserved example from our curated collection.', mint:'Bombay', svg: goldCoin('₹5','1935','#B87333','#D4905A') },
+  { id:17, cat:'5r', name:'5 Rupee – Farming', year:'2009', price:55, badge:'new', desc:'Modern stainless steel 5 Rupee with the Rupee symbol (₹). Brilliant uncirculated from mint bag. Great starter coin for new collectors.', mint:'Noida', svg: goldCoin('₹5','2009','#B87333','#D4905A') },
+
+  // 10 Rupee
+  { id:18, cat:'10r', name:'10 Rupee – WWF Wildlife', year:'1974', price:850, badge:'rare', desc:'One of India\'s rarest modern coins. Silver 10 Rupee for WWF conservation. Tiger on reverse. This coin is a centrepiece of any collection.', mint:'Bombay', svg: goldCoin('₹10','1974') },
+  { id:19, cat:'10r', name:'10 Rupee – Bimetallic', year:'2011', price:120, badge:'', desc:'Bimetallic 10 Rupee coin — stainless steel ring with cupro-nickel centre. Rupee symbol obverse. Still sought-after despite common status.', mint:'Hyderabad', svg: goldCoin('₹10','2011') },
+  { id:20, cat:'10r', name:'10 Rupee – Connectivity', year:'2019', price:90, badge:'new', desc:'Latest series 10 Rupee with connectivity theme on reverse. Minimal wear. Bimetallic construction with beautiful bi-colour appearance.', mint:'Noida', svg: goldCoin('₹10','2019') },
+
+  // 20 Rupee
+  { id:21, cat:'20r', name:'20 Rupee – Heritage', year:'2020', price:160, badge:'new', desc:'New 20 Rupee coin issued by RBI. Features Indian heritage motifs. Aluminium-Brass outer ring with stainless steel centre. Hard to obtain separately from circulation.', mint:'Noida', svg: goldCoin('₹20','2020') },
+  { id:22, cat:'20r', name:'20 Rupee – Flora', year:'2023', price:175, badge:'new', desc:'Latest 2023 minting of the 20 Rupee coin. Reverse features Indian fauna. Brilliant uncirculated condition from mint rolls.', mint:'Hyderabad', svg: goldCoin('₹20','2023') },
+
+  // SPECIAL
+  { id:24, cat:'special', name:'Gandhi Centenary – Gold', year:'1969', price:12500, badge:'special', desc:'22-carat gold commemorative coin for the centenary of Mahatma Gandhi. Portrait of Bapu on obverse. Comes in original velvet box with certificate of authenticity.', mint:'Bombay', svg: specialCoin('गांधी','1969') },
+  { id:26, cat:'special', name:'UN 50th Anniversary', year:'1995', price:680, badge:'special', desc:'Silver proof coin marking the 50th anniversary of the United Nations. Brilliant proof finish. Only 5,000 pieces minted making this extremely rare.', mint:'Calcutta', svg: specialCoin('UN50','1995') },
+];
+
+// ── CART STATE ──
+let cart = []; // [{id, qty}]
+let currentCoin = null;
+
+// ── CART FUNCTIONS ──
+function getCartItem(id) { return cart.find(i => i.id === id); }
+
+function addToCartById(id) {
+  const existing = getCartItem(id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id, qty: 1 });
+  }
+  updateCartUI();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+  renderCartItems();
+}
+
+function changeQty(id, delta) {
+  const item = getCartItem(id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    removeFromCart(id);
+    return;
+  }
+  updateCartUI();
+  renderCartItems();
+}
+
+function clearCart() {
+  cart = [];
+  updateCartUI();
+  renderCartItems();
+}
+
+function getCartTotal() {
+  return cart.reduce((sum, item) => {
+    const coin = coins.find(c => c.id === item.id);
+    return sum + (coin ? coin.price * item.qty : 0);
+  }, 0);
+}
+
+function getCartCount() {
+  return cart.reduce((sum, i) => sum + i.qty, 0);
+}
+
+function updateCartUI() {
+  const count = getCartCount();
+  document.getElementById('cartBtn').textContent = `🛒 Cart (${count})`;
+}
+
+function renderCartItems() {
+  const container = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    container.innerHTML = `<div class="cart-empty"><span>🪙</span>Your cart is empty.<br>Add some coins to get started!</div>`;
+    footer.style.display = 'none';
+    return;
+  }
+
+  footer.style.display = 'block';
+
+  container.innerHTML = cart.map(item => {
+    const coin = coins.find(c => c.id === item.id);
+    if (!coin) return '';
+    const subtotal = (coin.price * item.qty).toLocaleString('en-IN');
+    // Mini SVG thumbnail
+    const thumbSvg = coin.svg.replace(/width="140px"/g,'width="46px"').replace(/height="140px"/g,'height="46px"');
+    return `
+      <div class="cart-item" id="cartitem-${coin.id}">
+        <div class="cart-item-img">${coin.svg}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${coin.name}</div>
+          <div class="cart-item-year">${coin.year} · ${coin.mint} Mint</div>
+          <div class="cart-item-price">₹${subtotal}</div>
+        </div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${coin.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${coin.id},1)">+</button>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${coin.id})" title="Remove">✕</button>
+      </div>
+    `;
+  }).join('');
+
+  const total = getCartTotal();
+  document.getElementById('cartTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+
+  // Build WhatsApp message
+  const lines = cart.map(item => {
+    const coin = coins.find(c => c.id === item.id);
+    return `• ${coin.name} (${coin.year}) x${item.qty} = ₹${(coin.price * item.qty).toLocaleString('en-IN')}`;
+  });
+  const total_str = getCartTotal().toLocaleString('en-IN');
+  const msg = encodeURIComponent(
+    `Hello CoinPirates! 👋\n\nI want to order the following coins:\n\n${lines.join('\n')}\n\n*Total: ₹${total_str}*\n\nPlease confirm availability and share UPI payment details. Thank you!`
+  );
+  document.getElementById('whatsappBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+}
+
+// ── CART DRAWER OPEN/CLOSE ──
+function openCart() {
+  renderCartItems();
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── COIN GRID ──
+function getCoinsByCategory(cat) {
+  return cat === 'all' ? coins : coins.filter(c => c.cat === cat);
+}
+
+function renderCoins(filtered) {
+  const grid = document.getElementById('coinsGrid');
+  if (!filtered.length) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-style:italic;padding:3rem">No coins in this category yet. Check back soon!</p>';
+    return;
+  }
+  grid.innerHTML = filtered.map(coin => `
+    <div class="coin-card" onclick="openModal(${coin.id})">
+      <div class="coin-img-wrap">
+        ${coin.badge ? `<div class="badge badge-${coin.badge}">${coin.badge==='special'?'Special':coin.badge==='rare'?'Rare':'New'}</div>` : ''}
+        ${coin.svg}
+      </div>
+      <div class="coin-info">
+        <div class="coin-name">${coin.name}</div>
+        <div class="coin-year">${coin.year}</div>
+        <div class="coin-price">₹${coin.price.toLocaleString('en-IN')}</div>
+        <div class="coin-actions">
+          <button class="btn-add" onclick="event.stopPropagation();addToCartById(${coin.id});showToast('✓ Added to cart!')">Add to Cart</button>
+          <button class="btn-wish" onclick="event.stopPropagation();toggleWishlistItem(${coin.id})" title="Wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCoins(cat) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  const tabs = document.querySelectorAll('.cat-tab');
+  const catMap = ['all','5p','10p','20p','50p','1r','2r','5r','10r','20r','special'];
+  const idx = catMap.indexOf(cat);
+  if (idx >= 0) tabs[idx].classList.add('active');
+  renderCoins(getCoinsByCategory(cat));
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+
+// ── COIN MODAL ──
+function openModal(id) {
+  const coin = coins.find(c => c.id === id);
+  if (!coin) return;
+  currentCoin = coin;
+  document.getElementById('modalImg').innerHTML = coin.svg.replace('class="coin-svg"','class="coin-svg" style="width:180px;height:180px"');
+  document.getElementById('modalTitle').textContent = coin.name;
+  document.getElementById('modalMeta').textContent = `${coin.year} · ${coin.mint} Mint`;
+  document.getElementById('modalPrice').textContent = `₹${coin.price.toLocaleString('en-IN')}`;
+  document.getElementById('modalDesc').textContent = coin.desc;
+  document.getElementById('modalSpecs').innerHTML = `
+    <div class="spec-item"><span class="spec-label">Mint</span><span class="spec-val">${coin.mint}</span></div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function addToCart() {
+  if (!currentCoin) return;
+  addToCartById(currentCoin.id);
+  showToast(`✓ ${currentCoin.name} added to cart!`);
+  closeModalDirect();
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Keyboard close
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModalDirect(); closeCart(); closeMobileNav(); closeAuthDirect(); closeWishlist(); closeOrders(); }
+});
+
+// Initial render
+renderCoins(coins);
+</script>
+</body>
+</html>
